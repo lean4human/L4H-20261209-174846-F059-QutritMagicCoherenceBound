@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x=(x_1,x_2,x_3)\\in\\mathbb{C}^3$ satisfy $\\sum_{i=1}^3 |x_i|^2=1$",
+      "id": "normalized-vector",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : Fin 3 → ℂ, ∑ i, Complex.normSq (x i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and set $\\rho=xx^\\dagger$. Prove that every such pure qutrit state satisfies",
+      "id": "pure-density",
+      "lean_fragment": "noncomputable def QutritMagicCoherenceBound.density (x : Fin 3 → ℂ) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  Matrix.vecMulVec x (star x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$ is the $\\ell_1$ coherence",
+      "id": "coherence",
+      "lean_fragment": "noncomputable def QutritMagicCoherenceBound.coherence\n    (ρ : Matrix (Fin 3) (Fin 3) ℂ) : ℝ :=\n  ∑ i, ∑ j, if i = j then 0 else ‖ρ i j‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the fixed computational basis of $\\mathbb{C}^3$. Set $d_i=\\rho_{ii}$, $\\rho_{12}=\\lambda_1+\\mathrm{i}\\mu_1$, $\\rho_{13}=\\lambda_2+\\mathrm{i}\\mu_2$ and $\\rho_{23}=\\lambda_3+\\mathrm{i}\\mu_3$, with $\\lambda_k,\\mu_k\\in\\mathbb{R}$. Use the paper’s discrete Wigner function from Eq. (12).",
+      "id": "wigner-coordinates",
+      "lean_fragment": "noncomputable def QutritMagicCoherenceBound.wigner (ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → Fin 3 → ℝ :=\n  fun p q =>\n    ![![(ρ 0 0).re + 2 * (ρ 1 2).re,\n        (ρ 1 1).re + 2 * (ρ 0 2).re,\n        (ρ 2 2).re + 2 * (ρ 0 1).re],\n      ![(ρ 0 0).re - (ρ 1 2).re - Real.sqrt 3 * (ρ 1 2).im,\n        (ρ 1 1).re - (ρ 0 2).re + Real.sqrt 3 * (ρ 0 2).im,\n        (ρ 2 2).re - (ρ 0 1).re - Real.sqrt 3 * (ρ 0 1).im],\n      ![(ρ 0 0).re - (ρ 1 2).re + Real.sqrt 3 * (ρ 1 2).im,\n        (ρ 1 1).re - (ρ 0 2).re - Real.sqrt 3 * (ρ 0 2).im,\n        (ρ 2 2).re - (ρ 0 1).re + Real.sqrt 3 * (ρ 0 1).im]] p q / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl(W_{p,q}(\\rho)\\bigr)_{p,q=1}^3\n=\\frac{1}{3}\\begin{pmatrix}\nd_1+2\\lambda_3 & d_2+2\\lambda_2 & d_3+2\\lambda_1\\\\\nd_1-\\lambda_3-\\sqrt{3}\\mu_3 & d_2-\\lambda_2+\\sqrt{3}\\mu_2 & d_3-\\lambda_1-\\sqrt{3}\\mu_1\\\\\nd_1-\\lambda_3+\\sqrt{3}\\mu_3 & d_2-\\lambda_2-\\sqrt{3}\\mu_2 & d_3-\\lambda_1+\\sqrt{3}\\mu_1\n\\end{pmatrix}.\n$$",
+      "id": "wigner-table",
+      "lean_fragment": "noncomputable def QutritMagicCoherenceBound.wigner (ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → Fin 3 → ℝ :=\n  fun p q =>\n    ![![(ρ 0 0).re + 2 * (ρ 1 2).re,\n        (ρ 1 1).re + 2 * (ρ 0 2).re,\n        (ρ 2 2).re + 2 * (ρ 0 1).re],\n      ![(ρ 0 0).re - (ρ 1 2).re - Real.sqrt 3 * (ρ 1 2).im,\n        (ρ 1 1).re - (ρ 0 2).re + Real.sqrt 3 * (ρ 0 2).im,\n        (ρ 2 2).re - (ρ 0 1).re - Real.sqrt 3 * (ρ 0 1).im],\n      ![(ρ 0 0).re - (ρ 1 2).re + Real.sqrt 3 * (ρ 1 2).im,\n        (ρ 1 1).re - (ρ 0 2).re - Real.sqrt 3 * (ρ 0 2).im,\n        (ρ 2 2).re - (ρ 0 1).re + Real.sqrt 3 * (ρ 0 1).im]] p q / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$M_{\\mathrm{SN}}(\\rho)=\\sum_{p,q=1}^3|W_{p,q}(\\rho)|-1$ is the sum negativity.",
+      "id": "sum-negativity",
+      "lean_fragment": "noncomputable def QutritMagicCoherenceBound.sumNegativity\n    (ρ : Matrix (Fin 3) (Fin 3) ℂ) : ℝ :=\n  (∑ p, ∑ q, |QutritMagicCoherenceBound.wigner ρ p q|) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=(x_1,x_2,x_3)\\in\\mathbb{C}^3$ satisfy $\\sum_{i=1}^3 |x_i|^2=1$, and set $\\rho=xx^\\dagger$. Prove that every such pure qutrit state satisfies\n\n$$\nM_{\\mathrm{SN}}(\\rho)\\ge \\frac{C_{\\ell_1}(\\rho)}{2}\n  \\sqrt{1-\\frac{C_{\\ell_1}(\\rho)}{2}}.\n$$",
+      "id": "lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : Fin 3 → ℂ, ∑ i, Complex.normSq (x i) = 1 →\n    QutritMagicCoherenceBound.coherence (QutritMagicCoherenceBound.density x) / 2 *\n        Real.sqrt (1 -\n          QutritMagicCoherenceBound.coherence (QutritMagicCoherenceBound.density x) / 2) ≤\n      QutritMagicCoherenceBound.sumNegativity (QutritMagicCoherenceBound.density x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47af82b04a09d23b7bfdcf7a9d716ce30b1c0455",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the precise lower bound of Eq. (18) on all normalized complex triples in the computational basis. The Wigner function and its normalization are fixed by Eqs. (12)–(13).",
+      "credit": "Chiranjib Mukhopadhyay, Sk Sazim and Arun Kumar Pati proposed Eq. (18) in arXiv:1801.04807v3 in 2018. A proof for all normalized pure qutrits is recorded in TrureTuring at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The scatter plot in Fig. 4(a) led the authors to ask how much Wigner sum negativity is forced by the coherence of a pure qutrit.",
+      "statement": "Let $x=(x_1,x_2,x_3)\\in\\mathbb{C}^3$ satisfy $\\sum_{i=1}^3 |x_i|^2=1$, and set $\\rho=xx^\\dagger$. Prove that every such pure qutrit state satisfies\n\n$$\nM_{\\mathrm{SN}}(\\rho)\\ge \\frac{C_{\\ell_1}(\\rho)}{2}\n  \\sqrt{1-\\frac{C_{\\ell_1}(\\rho)}{2}}.\n$$\n\nHere $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$ is the $\\ell_1$ coherence and $M_{\\mathrm{SN}}(\\rho)=\\sum_{p,q=1}^3|W_{p,q}(\\rho)|-1$ is the sum negativity.",
+      "title": "Mukhopadhyay–Sazim–Pati’s pure-qutrit magic–coherence conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题用计算基中的归一化复三元向量表示任意纯三能级量子态，并按式 (12) 和式 (13) 形式化式 (18) 的下界。",
+      "credit": "Chiranjib Mukhopadhyay、Sk Sazim 和 Arun Kumar Pati 于 2018 年在 arXiv:1801.04807v3 提出式 (18)。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 给出覆盖该命题全部范围的解答。",
+      "motivation": "图 4(a) 的数值模拟促使作者提出猜想，询问纯三能级量子态的相干性至少会带来多少离散维格纳求和负性。",
+      "statement": "任取满足 $\\sum_{i=1}^3 |x_i|^2=1$ 的向量 $x=(x_1,x_2,x_3)\\in\\mathbb{C}^3$，令 $\\rho=xx^\\dagger$。证明每个这样的纯三能级量子态都满足\n\n$$\nM_{\\mathrm{SN}}(\\rho)\\ge \\frac{C_{\\ell_1}(\\rho)}{2}\n  \\sqrt{1-\\frac{C_{\\ell_1}(\\rho)}{2}}.\n$$\n\n其中 $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$ 是 $\\ell_1$ 相干性，$M_{\\mathrm{SN}}(\\rho)=\\sum_{p,q=1}^3|W_{p,q}(\\rho)|-1$ 是求和负性。",
+      "title": "Mukhopadhyay、Sazim 和 Pati 的纯三能级量子态魔性下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174846-F059-QutritMagicCoherenceBound",
+  "review_scope": {
+    "boundary_cases": "Vectors with zero components are included. Coherence ranges from zero for a computational basis vector to two for a vector with equal moduli. The radicand remains nonnegative, including both endpoints.",
+    "correspondence": {
+      "conclusion": "For this density, the Wigner sum negativity is at least half the coherence multiplied by the square root of one minus half the coherence.",
+      "correspondence": "The README expressions match the paper and Target.lean with a shift from one-based to zero-based indices. Lean writes the same nonstrict inequality with the lower bound on the left.",
+      "definitions": "The density is xx† in the computational basis. Coherence is Eq. (11) with p equal to one. All nine entries and the subtraction after the sum of their absolute values follow Eqs. (12) and (13).",
+      "hypotheses": "Every complex vector of three components is allowed subject to unit squared norm. The resulting density is automatically pure, Hermitian, positive semidefinite, and trace one.",
+      "reviewer": "site-review-BUejDRozo6Y_IDEZLbFXLE_NnBKlmHYzIv4BfHznWgQ",
+      "scope": "The target covers the complete pure-qutrit assertion of Eq. (18). The mixed-state samples in Fig. 4(a) and the qutrit–qubit trade-off in Eq. (19) are outside its scope.",
+      "source_statement": "Section 4.3, p. 13, Eq. (18) and Fig. 4(a) identify the numerically motivated pure-qutrit conjecture. The statement is independent of Eq. (19) on p. 14."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, complex conjugation and norm, real and imaginary parts, matrices, absolute value, and the real square root. The TrureTuring result belongs to a separate proof submission.",
+    "domains": "Complex triples and complex three-by-three density matrices use Fin 3. Coherence, all Wigner entries, sum negativity, and the square root are real.",
+    "nonvacuity": "The vector (1,0,0) satisfies normalization. The vector (1,1,0)/√2 also satisfies normalization and gives coherence one and a positive lower bound.",
+    "preparer": "site-publication-47af82b04a09d23b7bfdcf7a9d716ce30b1c0455",
+    "reviewer": "site-review-BUejDRozo6Y_IDEZLbFXLE_NnBKlmHYzIv4BfHznWgQ",
+    "source_sha256": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1",
+    "target_digest": "261ba499eb5ee288cd0aafc8162c0e500cb732c1c31dec399bfcde238d9541c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chiranjib Mukhopadhyay",
+      "Sk Sazim",
+      "Arun Kumar Pati"
+    ],
+    "locator": "arXiv:1801.04807v3, §4.3, printed and PDF p. 13, Eq. (18) and Fig. 4(a). Eq. (11) in §3.3, p. 9, at p = 1 for coherence. Eqs. (12)–(13) in §4.1, pp. 10–11, for the Wigner function and sum negativity.",
+    "path": "README.md",
+    "prior_credit": "Mukhopadhyay, Sazim and Pati conjectured Eq. (18) from the numerical data in Fig. 4(a). TrureTuring proves Eq. (18) for every normalized pure qutrit in D5.S3.Quantum.Information.QutritMagicCoherenceBound.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "47af82b04a09d23b7bfdcf7a9d716ce30b1c0455",
+    "sha256": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1"
+  },
+  "source_digest": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1",
+  "sources": {
+    "README.md": {
+      "sha256": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The pure-state density matrix in the computational basis. -/\nnoncomputable def QutritMagicCoherenceBound.density (x : Fin 3 → ℂ) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  Matrix.vecMulVec x (star x)\n\n/-- Entrywise ℓ₁ coherence, summing over ordered off-diagonal pairs. -/\nnoncomputable def QutritMagicCoherenceBound.coherence\n    (ρ : Matrix (Fin 3) (Fin 3) ℂ) : ℝ :=\n  ∑ i, ∑ j, if i = j then 0 else ‖ρ i j‖\n\n/-- The nine Wigner entries of Eq. (12), indexed from zero in Lean. -/\nnoncomputable def QutritMagicCoherenceBound.wigner (ρ : Matrix (Fin 3) (Fin 3) ℂ) : Fin 3 → Fin 3 → ℝ :=\n  fun p q =>\n    ![![(ρ 0 0).re + 2 * (ρ 1 2).re,\n        (ρ 1 1).re + 2 * (ρ 0 2).re,\n        (ρ 2 2).re + 2 * (ρ 0 1).re],\n      ![(ρ 0 0).re - (ρ 1 2).re - Real.sqrt 3 * (ρ 1 2).im,\n        (ρ 1 1).re - (ρ 0 2).re + Real.sqrt 3 * (ρ 0 2).im,\n        (ρ 2 2).re - (ρ 0 1).re - Real.sqrt 3 * (ρ 0 1).im],\n      ![(ρ 0 0).re - (ρ 1 2).re + Real.sqrt 3 * (ρ 1 2).im,\n        (ρ 1 1).re - (ρ 0 2).re - Real.sqrt 3 * (ρ 0 2).im,\n        (ρ 2 2).re - (ρ 0 1).re + Real.sqrt 3 * (ρ 0 1).im]] p q / 3\n\n/-- Sum negativity in the normalization of Eq. (13). -/\nnoncomputable def QutritMagicCoherenceBound.sumNegativity\n    (ρ : Matrix (Fin 3) (Fin 3) ℂ) : ℝ :=\n  (∑ p, ∑ q, |QutritMagicCoherenceBound.wigner ρ p q|) - 1\n\n/-- Mukhopadhyay–Sazim–Pati's Eq. (18) for normalized pure qutrit states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ x : Fin 3 → ℂ, ∑ i, Complex.normSq (x i) = 1 →\n    QutritMagicCoherenceBound.coherence (QutritMagicCoherenceBound.density x) / 2 *\n        Real.sqrt (1 -\n          QutritMagicCoherenceBound.coherence (QutritMagicCoherenceBound.density x) / 2) ≤\n      QutritMagicCoherenceBound.sumNegativity (QutritMagicCoherenceBound.density x)\n",
+    "state": "preparing",
+    "target_digest": "261ba499eb5ee288cd0aafc8162c0e500cb732c1c31dec399bfcde238d9541c7"
+  },
+  "target_id": "proposition"
+}
