@@ -24,6 +24,30 @@
           "value": "该下界量化了纯三能级量子态的 $\\ell_1$ 相干性至少会带来多少维格纳求和负性。"
         }
       },
+      "review": {
+        "boundary_cases": "Vectors with zero components are included. Coherence ranges from zero for a computational basis vector to two for a vector with equal moduli. The radicand remains nonnegative, including both endpoints.",
+        "correspondence": {
+          "conclusion": "For this density, the Wigner sum negativity is at least half the coherence multiplied by the square root of one minus half the coherence.",
+          "correspondence": "The README expressions match the paper and Target.lean with a shift from one-based to zero-based indices. Lean writes the same nonstrict inequality with the lower bound on the left.",
+          "definitions": "The density is xx† in the computational basis. Coherence is Eq. (11) with p equal to one. All nine entries and the subtraction after the sum of their absolute values follow Eqs. (12) and (13).",
+          "hypotheses": "Every complex vector of three components is allowed subject to unit squared norm. The resulting density is automatically pure, Hermitian, positive semidefinite, and trace one.",
+          "reviewer": "site-review-BUejDRozo6Y_IDEZLbFXLE_NnBKlmHYzIv4BfHznWgQ",
+          "scope": "The target covers the complete pure-qutrit assertion of Eq. (18). The mixed-state samples in Fig. 4(a) and the qutrit–qubit trade-off in Eq. (19) are outside its scope.",
+          "source_statement": "Section 4.3, p. 13, Eq. (18) and Fig. 4(a) identify the numerically motivated pure-qutrit conjecture. The statement is independent of Eq. (19) on p. 14."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, complex conjugation and norm, real and imaginary parts, matrices, absolute value, and the real square root. The TrureTuring result belongs to a separate proof submission.",
+        "domains": "Complex triples and complex three-by-three density matrices use Fin 3. Coherence, all Wigner entries, sum negativity, and the square root are real.",
+        "evidence": {
+          "audit_sha256": "976e987495d00d15b80cf30d8aa62f1a278329caeb8d8fe46dac8bd35ed6fda5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a112b09ab9e6f37200bf69bf5b700c6b68da5b1048e3053da1b77f808aacf5f"
+        },
+        "nonvacuity": "The vector (1,0,0) satisfies normalization. The vector (1,1,0)/√2 also satisfies normalization and gives coherence one and a positive lower bound.",
+        "preparer": "site-publication-47af82b04a09d23b7bfdcf7a9d716ce30b1c0455",
+        "reviewer": "site-review-BUejDRozo6Y_IDEZLbFXLE_NnBKlmHYzIv4BfHznWgQ",
+        "source_sha256": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1",
+        "target_digest": "261ba499eb5ee288cd0aafc8162c0e500cb732c1c31dec399bfcde238d9541c7"
+      },
       "source": {
         "authors": [
           "Chiranjib Mukhopadhyay",
@@ -36,7 +60,7 @@
         "revision": "47af82b04a09d23b7bfdcf7a9d716ce30b1c0455",
         "sha256": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "261ba499eb5ee288cd0aafc8162c0e500cb732c1c31dec399bfcde238d9541c7"
     }
   }
