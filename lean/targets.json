@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174846-F059-QutritMagicCoherenceBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x=(x_1,x_2,x_3)\\in\\mathbb{C}^3$ satisfy $\\sum_{i=1}^3 |x_i|^2=1$, and set $\\rho=xx^\\dagger$. Prove that every such pure qutrit state satisfies\n\n$$\nM_{\\mathrm{SN}}(\\rho)\\ge \\frac{C_{\\ell_1}(\\rho)}{2}\n  \\sqrt{1-\\frac{C_{\\ell_1}(\\rho)}{2}}.\n$$\n\nHere $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$ is the $\\ell_1$ coherence and $M_{\\mathrm{SN}}(\\rho)=\\sum_{p,q=1}^3|W_{p,q}(\\rho)|-1$ is the sum negativity.",
+          "title": "Mukhopadhyay–Sazim–Pati’s pure-qutrit magic–coherence conjecture",
+          "value": "The bound quantifies how much Wigner sum negativity is forced by the $\\ell_1$ coherence of a pure qutrit state."
+        },
+        "zh": {
+          "statement": "任取满足 $\\sum_{i=1}^3 |x_i|^2=1$ 的向量 $x=(x_1,x_2,x_3)\\in\\mathbb{C}^3$，令 $\\rho=xx^\\dagger$。证明每个这样的纯三能级量子态都满足\n\n$$\nM_{\\mathrm{SN}}(\\rho)\\ge \\frac{C_{\\ell_1}(\\rho)}{2}\n  \\sqrt{1-\\frac{C_{\\ell_1}(\\rho)}{2}}.\n$$\n\n其中 $C_{\\ell_1}(\\rho)=\\sum_{i\\ne j}|\\rho_{ij}|$ 是 $\\ell_1$ 相干性，$M_{\\mathrm{SN}}(\\rho)=\\sum_{p,q=1}^3|W_{p,q}(\\rho)|-1$ 是求和负性。",
+          "title": "Mukhopadhyay、Sazim 和 Pati 的纯三能级量子态魔性下界猜想",
+          "value": "该下界量化了纯三能级量子态的 $\\ell_1$ 相干性至少会带来多少维格纳求和负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chiranjib Mukhopadhyay",
+          "Sk Sazim",
+          "Arun Kumar Pati"
+        ],
+        "locator": "arXiv:1801.04807v3, §4.3, printed and PDF p. 13, Eq. (18) and Fig. 4(a). Eq. (11) in §3.3, p. 9, at p = 1 for coherence. Eqs. (12)–(13) in §4.1, pp. 10–11, for the Wigner function and sum negativity.",
+        "path": "README.md",
+        "prior_credit": "Mukhopadhyay, Sazim and Pati conjectured Eq. (18) from the numerical data in Fig. 4(a). TrureTuring proves Eq. (18) for every normalized pure qutrit in D5.S3.Quantum.Information.QutritMagicCoherenceBound.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "47af82b04a09d23b7bfdcf7a9d716ce30b1c0455",
+        "sha256": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1"
+      },
+      "state": "preparing",
+      "target_digest": "261ba499eb5ee288cd0aafc8162c0e500cb732c1c31dec399bfcde238d9541c7"
+    }
+  }
 }
