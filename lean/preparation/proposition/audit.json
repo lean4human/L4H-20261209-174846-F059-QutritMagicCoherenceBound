@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coordinates are allowed. Both a single nonzero coordinate and three coordinates of equal modulus occur in the source domain.",
+      "clause": "normalized-vector",
+      "conclusion": "Each normalized triple must satisfy the same lower bound after forming its pure density matrix.",
+      "definitions": "Fin 3 → ℂ represents three complex amplitudes in the fixed computational basis. Complex.normSq is the square of the complex modulus.",
+      "dependencies": "The binder and its normalization use the finite sum over Fin 3, complex amplitudes, and Complex.normSq from Mathlib.",
+      "hypotheses": "The sum of all three squared moduli equals one. Every pure qutrit admits such a representative, and an overall phase leaves the resulting density unchanged.",
+      "nonvacuity": "The computational basis vector (1,0,0) has squared norm one and supplies a witness to the Lean hypothesis.",
+      "quantifiers": "The words “holds for qutrit pure states” quantify over the full pure-state domain. The universal binder runs over all complex triples, with normalization imposed by the implication.",
+      "scope_and_credit": "The normalization makes explicit the pure-qutrit scope of the 2018 conjecture in Eq. (18), which the authors motivate using Fig. 4(a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the basis vector (1,0,0), the projector is diagonal with trace one and with two zero diagonal entries.",
+      "clause": "pure-density",
+      "conclusion": "This one density is fed to both coherence and sum negativity. Its diagonal is real and can be accessed by Complex.re.",
+      "definitions": "For each pair of indices, Matrix.vecMulVec x (star x) has entry x_i times the conjugate of x_j, the standard projector xx† for a unit vector.",
+      "dependencies": "Mathlib supplies Matrix.vecMulVec and pointwise complex star. The pure-state convention uses the computational basis of §3.1.",
+      "hypotheses": "The unit norm gives trace one, and the conjugate outer product gives a positive semidefinite Hermitian matrix of rank one.",
+      "nonvacuity": "The projector of every computational basis vector is a valid density. A normalized vector with two nonzero amplitudes also gives nonzero off-diagonal entries.",
+      "quantifiers": "The same density construction is applied to each normalized input x in the outer universal quantifier.",
+      "scope_and_credit": "The projector translates the authors’ pure-state notation in Eq. (18) into the density-matrix argument of Eqs. (11)–(13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coherence is zero on a computational basis projector and reaches two when all three amplitude moduli are 1/√3.",
+      "clause": "coherence",
+      "conclusion": "The resulting real number is exactly the coherence C in both occurrences of C/2 in Eq. (18).",
+      "definitions": "Setting p equal to one in Eq. (11) gives the sum of complex moduli over the off-diagonal entries. The Lean norm is the complex modulus.",
+      "dependencies": "The sum uses Mathlib finite sums, decidable equality on Fin 3, and the norm on ℂ. The two indices are independent.",
+      "hypotheses": "The definition extends to any complex three-by-three matrix. The target evaluates it only at the pure density of a normalized vector.",
+      "nonvacuity": "The state with real amplitudes (1/√2,1/√2,0) has two off-diagonal entries of modulus one half, hence C equals one.",
+      "quantifiers": "The two finite sums cover all ordered pairs of computational-basis indices, with diagonal terms assigned zero.",
+      "scope_and_credit": "This is the paper’s entrywise coherence from §3.3 Eq. (11) at p = 1, in the fixed computational basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a computational basis projector, all six off-diagonal real and imaginary components vanish and the diagonal still enters the Wigner array.",
+      "clause": "wigner-coordinates",
+      "conclusion": "The Lean real and imaginary projections recover precisely the real entries and coefficients used in the paper’s Wigner convention.",
+      "definitions": "For a Hermitian density the diagonal equals its real part. The real and imaginary parts of ρ₁₂, ρ₁₃ and ρ₂₃ give λ and μ in order.",
+      "dependencies": "The fixed computational basis identifies the paper’s 1, 2 and 3 with Lean 0, 1 and 2. Mathlib provides Complex.re and Complex.im.",
+      "hypotheses": "The rank-one density construction enforces Hermitian symmetry and makes the diagonal real for every vector in the target domain.",
+      "nonvacuity": "The vector (1,i,0)/√2 gives ρ₁₂ = −i/2, so the imaginary-part convention also has an example with a nonzero value.",
+      "quantifiers": "The diagonal labels run over the three basis indices, and the three upper-triangular entries refer to 12, 13 and 23.",
+      "scope_and_credit": "The coordinates come from the sentence immediately after Eq. (12) on p. 11, and the basis convention comes from §3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a computational basis projector the table has one column of thirds and two zero columns, with total weight one.",
+      "clause": "wigner-table",
+      "conclusion": "The second row has imaginary-term signs minus, plus, minus. The third row has plus, minus, plus. The first row has twice λ and no μ.",
+      "definitions": "The factor one third multiplies all nine entries. Off-diagonal component indices 3, 2 and 1 are used in columns 1, 2 and 3 respectively.",
+      "dependencies": "Lean uses the two Fin 3 indices to select the row and column before dividing by three. The factor √3 is the nonnegative real square root.",
+      "hypotheses": "The diagonal real parts and the three complex off-diagonal entries are the data of the same pure density used in the coherence calculation.",
+      "nonvacuity": "A pure state with a nonreal off-diagonal entry, for example (1,i,0)/√2, exercises the opposite imaginary signs in two rows.",
+      "quantifiers": "Both phase-space indices range independently over three values, covering every row and column of Eq. (12).",
+      "scope_and_credit": "The explicit table is Eq. (12) of §4.1, including its middle-column sign convention and its phase-space normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonnegative grid with total weight one has zero sum negativity, including each computational basis projector.",
+      "clause": "sum-negativity",
+      "conclusion": "The subtraction of one takes place after both sums. This real quantity is the lower-bound target’s right side in Lean.",
+      "definitions": "The implemented quantity is Σ|W| − 1, the explicit Eq. (13). Since the grid sums to one, that formula equals twice the mass of the negative entries.",
+      "dependencies": "The definition uses Mathlib real absolute value and finite sums, with the nine inputs supplied by the Wigner function already checked.",
+      "hypotheses": "Equation (12) makes the Wigner grid sum to the trace of the density, which is one by the unit-vector hypothesis.",
+      "nonvacuity": "The projector for (0,1,−1)/√2 has a Wigner entry −1/3 under Eq. (12), giving a case of positive sum negativity.",
+      "quantifiers": "The absolute values are summed over the full three-by-three phase-space grid at the density determined by x.",
+      "scope_and_credit": "The displayed Eq. (13) on p. 11 fixes the normalization used in Eq. (18). The prose on p. 10 describes the negative mass, which differs by a factor of two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints C = 0 and C = 2 are attained and give a zero lower bound. No condition of nonzero amplitudes or positive coherence is imposed.",
+      "clause": "lower-bound",
+      "conclusion": "The paper writes M ≥ (C/2)√(1−C/2). The Lean target reverses the two sides of the displayed relation and uses the equivalent nonstrict ≤.",
+      "definitions": "Writing C for ℓ₁ coherence and M for Eq. (13), the exact expression is (C/2) times the square root of (1−C/2), less than or equal to M.",
+      "dependencies": "The clause uses the frozen density, coherence and sum-negativity definitions and Mathlib Real.sqrt. It is stated independently of any proof citation.",
+      "hypotheses": "The only independent state hypothesis is unit norm. For a unit triple, C = (Σ|x_i|)² − 1, and Cauchy–Schwarz gives C ≤ 2, so the square root has a nonnegative argument.",
+      "nonvacuity": "The normalized state (1,1,0)/√2 gives C = 1 and a strictly positive right-hand expression in the paper, so the inequality has nontrivial instances.",
+      "quantifiers": "The bound holds for every normalized complex triple and hence for every pure qutrit state represented in the computational basis.",
+      "scope_and_credit": "Mukhopadhyay, Sazim and Pati proposed Eq. (18) in §4.3 on the basis of Fig. 4(a). TrureTuring’s fixed result addresses that proposition. Eq. (19) concerns a separate bipartite trade-off.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a112b09ab9e6f37200bf69bf5b700c6b68da5b1048e3053da1b77f808aacf5f",
+  "repository": "lean4human/L4H-20261209-174846-F059-QutritMagicCoherenceBound",
+  "reviewer_operation": "site-review-BUejDRozo6Y_IDEZLbFXLE_NnBKlmHYzIv4BfHznWgQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean cover each part of Eq. (18) in arXiv:1801.04807v3, including the universal pure-state domain, the projector, ordered off-diagonal coherence, all nine Wigner entries, and the explicit sum-negativity normalization of Eq. (13). The display in the source and the reversed orientation in Lean express the same nonstrict lower bound at every normalized vector, including the endpoint cases. The authors state Eq. (18) as a conjecture derived from Fig. 4(a) and the fixed TrureTuring result is a separate proof credit. The distinct bipartite conjecture in Eq. (19) has its own source coordinate.",
+  "source_digest": "bc74a41e42c3484f8759b7f7d23113e2ea282ebf5863aeba821dd5564000fcc1",
+  "target_id": "proposition"
+}
